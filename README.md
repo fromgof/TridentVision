@@ -122,7 +122,7 @@ frame_reader → TMDS（rgb2dvi）→ HDMI 640×480@60
 | `ip_core/` | 可封装 IP 核形态：`rtl/`（含 dna_license.v）、`sim/`（结构审计 + license 测试台）、`deliverable/`（客户集成指南、KC705 例程、keygen 与厂商操作手册——教学向公开） |
 | `training/` | 训练/QAT/导出全链 Python（patches.py 运行时 monkey-patch 实现全部模型改动，不改 ultralytics 本体） |
 | `c_model/` | C 参考模型与 bit-exact 验证链（yolo26.c 等）、量化分析脚本、RTL 对拍向量 `tb_vectors/` |
-| `assets/` | 部署资产（int8 权重镜像 mem_weights.bin 10MB、rom_blob/rom_rle、输入帧 mem_input.bin） |
+| `assets/` | 部署资产（int8 权重镜像 mem_weights.bin 10MB、rom_blob/rom_rle、输入帧 mem_input.bin；**COCO80 权重 TF 卡镜像 `tf_image_v3.img`，可直接刷卡**，见 CHANGELOG） |
 | `tools/` | 相机模拟器、ILA/pcap 分析、流实验脚本；`stage3_legacy/`（含 gen_stage3_assets 资产生成器与 run_xsct 基建）；`sim_gvsp/` |
 | `hardware/gw2ar_pcb/` | GW2AR-LV18-QN88C8 自定义板 Altium 源文件（4×SchDoc + PcbDoc） |
 | `docs/` | 全部设计文档、教程、实测报告、图表（`docs/images/`）与图表生成器（`docs/scripts/`） |
@@ -147,6 +147,8 @@ cd export && python rearch_export.py
 详见 [docs/training_export_guide.md](docs/training_export_guide.md)。
 
 ### 6.2 生成部署资产与 TF 卡镜像（PC）
+
+> 只想直接跑起来：COCO80 训练权重的预生成 TF 卡镜像已入库 `assets/tf_image_v3.img`，用 Win32DiskImager 刷入 TF 卡即可，可跳过 6.1 与本节（镜像说明见 CHANGELOG 2026-12-27）。
 
 ```bat
 :: 由 export 产物生成 assets/（mem_weights.bin / rom_blob.bin / rom_rle.bin / mem_input.bin）

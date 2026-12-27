@@ -38,6 +38,8 @@ uart_*.txt
 
 # ---- 大二进制（走 Release 附件或可再生） ----
 *.img
+# 例外：COCO80 权重 TF 卡部署镜像（训练权重发布物，直接刷卡用）
+!assets/tf_image_v3.img
 yolo26m*.bin
 *.exe
 *.pdb
